@@ -1,0 +1,393 @@
+@import "tailwindcss";
+
+/* Keys Tailwind's `dark:` variant off our data-theme attribute (explicit
+   toggle + localStorage) instead of only prefers-color-scheme, so `dark:`
+   utility classes respond to the ThemeToggle button. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * The paper lion.
+ *
+ * A page is cut out of paper, finds its voice, and reads itself aloud. So:
+ *   - flat sheets with cut edges; no gradients, no blur, no floating cards
+ *   - --brand  sugar paper: the dusty blue sheet everything is mounted on
+ *   - --accent petrol ink: what you press
+ *   - --mark   marigold: the voice. The lion, and the words being read right
+ *              now. Nothing else is ever this colour.
+ * Every text/background pair below meets WCAG 2.2 AA.
+ *
+ * Components use the semantic utilities (bg-surface-panel, text-text-secondary,
+ * border-border, bg-mark, ...), never raw Tailwind palette classes.
+ */
+:root,
+:root[data-theme="dark"] {
+  --surface-canvas: #142024;
+  --surface-panel: #1c2b30;
+  --surface-elevated: #26383e;
+  --border-default: #364c53;
+  --border-strong: #7e99a1;
+  --text-primary: #eef3f2;
+  --text-secondary: #b3c4c8;
+  --accent: #a5d5de;
+  --accent-contrast: #10191c;
+  --hover-row: #2a3e45;
+  --success: #82cf9b;
+  --warning: #eec07a;
+  --danger: #ff9c86;
+  --brand: #27444d;
+  --brand-ink: #f3f7f6;
+  --band: #0b1417;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --surface-canvas: #f1f5f5;
+  --surface-panel: #ffffff;
+  --surface-elevated: #e2eaeb;
+  --border-default: #c6d3d5;
+  --border-strong: #748c93;
+  --text-primary: #17262b;
+  --text-secondary: #475b62;
+  --accent: #0f4b59;
+  --accent-contrast: #ffffff;
+  --hover-row: #e6eeef;
+  --success: #1c6638;
+  --warning: #815000;
+  --danger: #a5301c;
+  --brand: #bdd2d8;
+  --brand-ink: #17262b;
+  --band: #17262b;
+  color-scheme: light;
+}
+
+:root {
+  --mark: #ffb52e;
+  --mark-ink: #17262b;
+
+  /* One easing family for the whole product. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 140ms;
+  --base: 240ms;
+  --slow: 520ms;
+}
+
+@theme inline {
+  --color-background: var(--surface-canvas);
+  --color-foreground: var(--text-primary);
+  --color-surface-canvas: var(--surface-canvas);
+  --color-surface-panel: var(--surface-panel);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-hover-row: var(--hover-row);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-mark: var(--mark);
+  --color-mark-ink: var(--mark-ink);
+  --font-sans: var(--font-atkinson);
+  --font-mono: var(--font-atkinson-mono);
+  /* Small print people can actually read. */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --font-display: var(--font-young-serif);
+  /* Scissors, not moulds: corners are barely eased. */
+  --radius-sm: 1px;
+  --radius-DEFAULT: 2px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  /* One sheet lying on another: an edge, not a glow. */
+  --shadow-2xl: 5px 6px 0 rgb(23 38 43 / 0.16);
+  --shadow-sm: 0 0 0 1px var(--border-strong);
+}
+
+html {
+  /* Set by the Comfort settings; every rem in the product follows it. */
+  font-size: var(--text-scale, 100%);
+}
+:root[data-spacing="relaxed"] body {
+  /* WCAG 1.4.12 text-spacing values. */
+  letter-spacing: 0.03em;
+  word-spacing: 0.08em;
+  line-height: 1.7;
+}
+
+body {
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-atkinson), "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, h3 { text-wrap: balance; }
+/* Young Serif is a one-weight poster face: big, short lines only. */
+.display { font-family: var(--font-young-serif), Georgia, serif; font-weight: 400; letter-spacing: -0.012em; }
+::selection { background: var(--mark); color: var(--mark-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.on-brand :focus-visible { outline-color: var(--brand-ink); }
+
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 2.75rem; padding: 0.5rem 1.25rem;
+    border-radius: 3px; border: 2px solid transparent;
+    font-size: 1rem; font-weight: 700; line-height: 1.2; text-align: center;
+  }
+  .btn:disabled { cursor: not-allowed; background: var(--surface-elevated); color: var(--text-secondary); border-color: var(--border-default); }
+  .btn-primary { background: var(--accent); color: var(--accent-contrast); }
+  .btn-primary:not(:disabled):hover { background: color-mix(in srgb, var(--accent) 86%, var(--text-primary)); }
+  .btn-quiet { background: transparent; color: var(--text-primary); border-color: var(--border-strong); }
+  .btn-quiet:not(:disabled):hover { background: var(--hover-row); border-color: var(--text-primary); }
+  .btn-danger { background: var(--danger); color: var(--surface-panel); }
+  .link { color: var(--accent); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+  .link:hover { text-decoration-thickness: 4px; }
+  .field {
+    min-height: 2.75rem; padding: 0.4rem 0.75rem; border-radius: 3px;
+    border: 1px solid var(--border-strong); background: var(--surface-panel);
+    color: var(--text-primary); font-size: 1rem;
+  }
+  .field::placeholder { color: var(--text-secondary); opacity: 1; }
+  .field:focus { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 0; }
+  .card { border-radius: 3px; border: 1px solid var(--border-default); background: var(--surface-panel); }
+
+  /* A sheet cut by hand. The shape is a backdrop, so focus rings and menus
+     inside it are never clipped. */
+  .sheet { position: relative; isolation: isolate; }
+  .sheet::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sheet, var(--surface-panel));
+    clip-path: polygon(0 0.35rem, 31% 0, 68% 0.28rem, 100% 0.05rem, calc(100% - 0.3rem) 46%, 100% calc(100% - 0.25rem), 57% 100%, 24% calc(100% - 0.3rem), 0.25rem 100%);
+  }
+  .sheet-b::before { clip-path: polygon(0.3rem 0, 44% 0.3rem, 100% 0, calc(100% - 0.2rem) 62%, 100% 100%, 71% calc(100% - 0.35rem), 0 calc(100% - 0.1rem), 0.25rem 38%); }
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────────
+   Unlayered on purpose: these win over per-component `transition-colors`, so
+   every control in the product shares one press and hover response. */
+button, summary, .btn, a, input, select, textarea {
+  transition:
+    color var(--fast) ease, background-color var(--fast) ease, border-color var(--fast) ease,
+    opacity var(--fast) ease, translate var(--fast) var(--ease-out);
+}
+button:not(:disabled):active, .btn:not(:disabled):active { translate: 0 2px; transition-duration: 40ms; }
+
+@keyframes rise { from { opacity: 0; translate: 0 14px; } }
+@keyframes view-in { from { opacity: 0; translate: 0 6px; } }
+/* The next sheet is dealt onto the pile. */
+@keyframes card-in { from { opacity: 0; translate: 40px 10px; rotate: 2.5deg; } }
+@keyframes pop { from { scale: 0; } }
+@keyframes toast-in { from { opacity: 0; translate: 0 18px; scale: 0.94; } }
+@keyframes toast-out { to { opacity: 0; translate: 0 10px; scale: 0.96; } }
+@keyframes wait { 50% { opacity: 0.5; } }
+@keyframes grow-x { from { scale: 0 1; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes speak { 0%, 100% { scale: 1 1; } 45% { scale: 0.86 0.42; } 70% { scale: 0.95 0.8; } }
+@keyframes rustle { 0%, 100% { rotate: 0deg; } 50% { rotate: var(--sway, 2.4deg); } }
+@keyframes unfold { from { scale: 1 0.12; opacity: 0; } }
+@keyframes burst { 0% { scale: 0 1; opacity: 1; } 55% { opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes scan { 0% { translate: 0 0; } 100% { translate: 0 var(--scan-to, 100%); } }
+@keyframes duck { to { translate: 0 min(26vw, 17rem); rotate: 4deg; } }
+@keyframes deal { from { opacity: 0; translate: 5rem 1.5rem; rotate: 3deg; } }
+@keyframes fly { from { offset-distance: 0%; scale: 0.2; } 12% { scale: 1; } to { offset-distance: 100%; scale: 0.8; } }
+@keyframes pounce { 0%, 100% { translate: 0 100%; } 16%, 74% { translate: 0 22%; } }
+@keyframes shout { 0% { scale: 0.2; opacity: 0; } 16%, 72% { scale: 1; opacity: 1; } 100% { scale: 1.12; opacity: 0; } }
+@keyframes throw { from { translate: 0 0; rotate: 0deg; opacity: 1; } 55% { translate: calc(var(--x) * 0.8) var(--y); opacity: 1; } to { translate: var(--x) 60vh; rotate: var(--turn); opacity: 1; } }
+@keyframes highlight-reveal { 0% { opacity: 0; transform: scale(1.06); } 40% { opacity: 1; transform: scale(1); } 70% { opacity: 0.7; } 100% { opacity: 1; } }
+
+/* Staggered entrance: set --i on siblings. Capped so long lists never wait. */
+.rise { animation: rise var(--slow) var(--ease-out) backwards; animation-delay: calc(min(var(--i, 0), 10) * 45ms); }
+.view-in { animation: view-in var(--base) var(--ease-out) backwards; }
+.card-in { animation: card-in 340ms var(--ease-out) backwards; }
+.pop { animation: pop 420ms var(--ease-out) backwards; }
+.toast-in { animation: toast-in 380ms var(--ease-out) backwards; }
+.toast-out { animation: toast-out 180ms ease-in forwards; }
+.grow-x { transform-origin: left; animation: grow-x 900ms var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
+.draw { stroke-dasharray: 1; animation: draw 420ms var(--ease-out) backwards; }
+.skeleton {
+  border-radius: 0.5rem;
+  background: var(--surface-elevated); animation: wait 1.4s ease-in-out infinite;
+}
+.pdf-highlight-enter { animation: highlight-reveal 350ms var(--ease-out) both; }
+
+/* The highlighter: the word a screen reader would be on. */
+.spoken { background: var(--mark); color: var(--mark-ink); box-shadow: 0 0 0 0.12em var(--mark); }
+
+/* Scroll-linked reveal where the browser supports it; plainly visible where not. */
+@supports (animation-timeline: view()) {
+  .on-scroll { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  /* A sheet dealt onto the pile as it comes into view. */
+  .deal { animation: deal linear backwards; animation-timeline: view(); animation-range: entry 0% entry 95%; }
+  /* The lion ducks behind the next sheet as you leave it. */
+  .hero-duck { animation: duck linear forwards; animation-timeline: scroll(); animation-range: 12vh 105vh; }
+}
+
+/* The lion. It only moves while it is reading, or once as it arrives. */
+.lion-mark .mane { transform-box: fill-box; transform-origin: center; transition: rotate 500ms var(--ease-out); }
+a:hover > .lion-mark .mane { rotate: 14deg; }
+.lion-mark .mouth, .paper-lion .mouth { transform-box: fill-box; transform-origin: 50% 0; scale: 0.8 0.35; transition: scale 200ms var(--ease-out); }
+.lion-mark.is-open .mouth, .paper-lion .mouth { scale: 1 1; }
+.lion-mark.is-speaking .mouth, .paper-lion.is-speaking .mouth { animation: speak 460ms ease-in-out infinite; }
+.paper-lion .eyes { transition: translate 160ms var(--ease-out); }
+.is-reading { --look-x: 0px !important; --look-y: 0px !important; }
+.paper-lion .eyes circle { transform-box: fill-box; transform-origin: center; transition: scale 160ms var(--ease-out); }
+.paper-lion.is-asleep .eyes circle { scale: 1.5 0.18; }
+.paper-lion.is-asleep .mouth { scale: 0.5 0.3; }
+.paper-lion .brows { transform-box: fill-box; transform-origin: center; transition: translate 200ms var(--ease-out); }
+.paper-lion.is-pressed .brows { translate: 0 -14px; }
+.paper-lion .strip { transform: rotate(var(--wind, 0deg)); transition: transform 420ms var(--ease-out); }
+.paper-lion .strip:nth-child(odd) { transition-duration: 260ms; }
+.paper-lion .strip { animation: unfold 700ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 32ms); }
+.paper-lion.is-speaking .strip { animation: rustle 900ms ease-in-out infinite; animation-delay: calc(var(--i) * -170ms); }
+.paper-lion .strip:nth-child(even) { --sway: -2deg; }
+
+/* The scroll story (components/PaperStory.tsx). `--p` runs 0 to 1 as the reader
+   scrolls; without script or with calm motion it stays 1, the finished lion. */
+.story { --p: 1; }
+.story .strand {
+  --l: clamp(0, (var(--p) - 0.1 - var(--row) * 0.014) / 0.3, 1);
+  --e: calc(var(--l) * var(--l) * (3 - 2 * var(--l)));
+  --back: calc(1 - var(--e));
+  opacity: clamp(0, (var(--p) - 0.04) / 0.03, 1);
+  transform:
+    translate(calc((var(--x0) * var(--back) + var(--x1) * var(--e)) * 1px), calc((var(--y0) * var(--back) + var(--y1) * var(--e)) * 1px))
+    rotate(calc((var(--r0) * var(--back) + var(--r1) * var(--e)) * 1deg))
+    scale(calc(var(--w0) * var(--back) + var(--e)), calc(var(--h0) * var(--back) + var(--e)));
+}
+.story-page { opacity: clamp(0, 1 - (var(--p) - 0.07) / 0.04, 1); }
+.story-head { transform-origin: 220px 205px; scale: clamp(0, (var(--p) - 0.4) / 0.16, 1); }
+.story-features { opacity: clamp(0, (var(--p) - 0.52) / 0.06, 1); }
+.story-glasses { opacity: clamp(0, (var(--p) - 0.62) / 0.05, 1); translate: 0 calc((1 - clamp(0, (var(--p) - 0.62) / 0.14, 1)) * -150px); }
+.story-slip {
+  --d: calc(var(--p) * 2 - 1 - var(--k));
+  --off: max(var(--d), -1 * var(--d));
+  position: absolute; bottom: 4%; left: 8%; padding: 0.6rem 1.1rem; font-weight: 700;
+  opacity: clamp(0, 2.1 - 4.4 * var(--off), 1);
+  translate: calc(var(--d) * -5rem) 0;
+}
+.story-stage { position: sticky; top: 0; height: 40dvh; }
+.story-steps > li { min-height: 62dvh; }
+@media (min-width: 1024px) {
+  .story-stage { top: 11dvh; height: min(78dvh, 40rem); margin-top: 2rem; }
+  .story-steps > li { min-height: 86dvh; }
+}
+
+/* Words light up as the scroll reaches them; the one being read is marked. */
+.reading-pace span > span {
+  --at: calc(var(--read, 999) - var(--i));
+  --off: max(calc(var(--at) - 0.5), calc(0.5 - var(--at)));
+  background: color-mix(in srgb, var(--mark) calc(clamp(0, 3 - 5 * var(--off), 1) * 100%), transparent);
+  box-shadow: 0 0 0 0.08em color-mix(in srgb, var(--mark) calc(clamp(0, 3 - 5 * var(--off), 1) * 100%), transparent);
+}
+.reading-pace span > span { color: color-mix(in srgb, var(--mark-ink) calc(clamp(0, 3 - 5 * var(--off), 1) * 100%), color-mix(in srgb, #fff calc(clamp(0, var(--at), 1) * 100%), #7f979e)); }
+
+/* Surprises (components/play). */
+.plane { offset-rotate: auto; animation: fly 3.4s cubic-bezier(0.45, 0.05, 0.6, 1) forwards; }
+.roar-lion { animation: pounce 2.6s var(--ease-out) both; }
+.roar-word { animation: shout 2.6s var(--ease-out) both; rotate: -4deg; }
+.scrap { animation: throw 2.1s cubic-bezier(0.2, 0.7, 0.5, 1) both; animation-delay: calc(260ms + var(--i) * 9ms); }
+.folded-corner .flap { transform-origin: 100% 100%; transition: rotate 300ms var(--ease-out), scale 300ms var(--ease-out); }
+.folded-corner:is(:hover, :focus-visible) .flap { rotate: -7deg; scale: 1.12; }
+
+/* Where one sheet ends and the next begins: a scissor line, never a rule. */
+.cut-edge { display: block; width: 100%; height: clamp(1.5rem, 4vw, 3.5rem); fill: var(--surface-canvas); }
+
+/* Native <dialog>: animates in and out, focus trap and Escape for free. */
+dialog { opacity: 0; translate: 0 14px; scale: 0.97; transition: opacity 200ms ease, translate 300ms var(--ease-out), scale 300ms var(--ease-out), display 300ms allow-discrete, overlay 300ms allow-discrete; }
+dialog[open] { opacity: 1; translate: 0 0; scale: 1; }
+@starting-style { dialog[open] { opacity: 0; translate: 0 14px; scale: 0.97; } }
+dialog::backdrop { background: rgb(16 25 28 / 0); transition: background-color 260ms ease, display 260ms allow-discrete, overlay 260ms allow-discrete; }
+dialog[open]::backdrop { background: rgb(16 25 28 / 0.6); }
+@starting-style { dialog[open]::backdrop { background: rgb(16 25 28 / 0); } }
+
+/* Disclosure panels open smoothly where interpolate-size exists. */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details:not(.menu)::details-content { height: 0; overflow: clip; transition: height var(--base) var(--ease-out), content-visibility var(--base) allow-discrete; }
+  details:not(.menu)[open]::details-content { height: auto; }
+}
+details.menu[open] > :not(summary) { animation: toast-in 240ms var(--ease-out); transform-origin: top right; }
+
+/* View transitions: theme reveal (lib/motion.ts) and list re-ordering. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: var(--ease-out); }
+
+/* Calm motion: the visitor's system setting, or the switch in Settings. State
+   changes still happen, they just stop travelling. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::backdrop, ::details-content { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  /* Scroll-driven motion ignores durations, so it is switched off outright. */
+  .on-scroll, .deal, .hero-duck { animation: none !important; }
+  .story { --p: 1 !important; }
+  .reading-pace { --read: 999 !important; }
+}
+:root[data-motion="calm"] :is(.on-scroll, .deal, .hero-duck) { animation: none !important; }
+:root[data-motion="calm"] .story { --p: 1 !important; }
+:root[data-motion="calm"] .reading-pace { --read: 999 !important; }
+:root[data-motion="calm"] :is(*, ::before, ::after, ::backdrop, ::details-content) { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+
+/* ── Content surfaces ─────────────────────────────────────────────────── */
+.markdown-body h1 { font-size: 1.5rem; font-weight: 700; margin: 1.25rem 0 0.5rem; }
+.markdown-body h2 { font-size: 1.25rem; font-weight: 700; margin: 1.1rem 0 0.5rem; }
+.markdown-body h3, .markdown-body h4, .markdown-body h5, .markdown-body h6 { font-size: 1.05rem; font-weight: 600; margin: 1rem 0 0.4rem; }
+.markdown-body p { margin: 0.6rem 0; line-height: 1.6; }
+.markdown-body ul, .markdown-body ol { margin: 0.5rem 0 0.5rem 1.5rem; }
+.markdown-body img { max-width: 100%; margin: 0.75rem 0; }
+.markdown-body em { font-style: italic; color: var(--text-secondary); }
+
+/* DOCX preview — rendered by mammoth.js. Kept as a literal print-like
+   surface (Times New Roman, white paper) regardless of app theme, since
+   it's a preview of the generated Word document, not app chrome. */
+.docx-preview {
+  /* Sized as Word prints it (checklist: Times New Roman 12 pt body). */
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12pt;
+  line-height: 1.5;
+  color: #000;
+}
+.docx-preview h1 { font-size: 16pt; font-weight: 700; margin: 1.2em 0 0.5em; }
+.docx-preview h2 { font-size: 14pt; font-weight: 700; margin: 1.1em 0 0.4em; }
+.docx-preview h3, .docx-preview h4, .docx-preview h5, .docx-preview h6 {
+  font-size: 12pt; font-weight: 700; margin: 1em 0 0.35em;
+}
+/* Heading 6 is the printed page number that opens each page. */
+.docx-preview h6 { margin-top: 1.6em; padding-top: 0.6em; border-top: 1px dashed #d1d5db; }
+.docx-preview h6:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.docx-preview p { margin: 0.5em 0; }
+.docx-preview p:has(> img) { text-align: center; }
+.docx-preview img { display: inline-block; max-width: 100%; }
+.docx-preview .docx-caption { text-align: center; font-style: italic; }
+.docx-preview .docx-toc-heading { font-weight: 700; }
+.docx-preview ul, .docx-preview ol { margin: 0.5em 0; padding-left: 1.5em; }
+.docx-preview ul { list-style: disc; }
+.docx-preview ol { list-style: decimal; }
+.docx-preview table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; }
+.docx-preview table td, .docx-preview table th {
+  border: 1px solid #d1d5db; padding: 0.35rem 0.6rem; font-size: 13px;
+}
+.docx-preview table th { background: #f9fafb; font-weight: 600; }
+.docx-preview sup { vertical-align: super; font-size: 0.7em; }
+.docx-preview a { color: #1d4ed8; text-decoration: underline; }
+
+/* Thin, theme-coloured scrollbars instead of the browser's default, which
+   reads as a light bar on the dark canvas. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* The accessibility report prints as a clean document. */
+@media print {
+  :root, :root[data-theme="dark"], :root[data-theme="light"] {
+    --surface-canvas: #fff; --surface-panel: #fff; --surface-elevated: #fff;
+    --border-default: #bbb; --text-primary: #000; --text-secondary: #333;
+    --accent: #0f4b59; --success: #0a6b42; --warning: #7a4800; --danger: #a5152f;
+  }
+  .no-print { display: none !important; }
+  * { animation: none !important; }
+  tr, li { break-inside: avoid; }
+}

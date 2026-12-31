@@ -1,0 +1,132 @@
+# Claude Code session data
+.claude/
+
+# Freebuff agent session data
+.freebuff/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Test / coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Pipeline outputs (generated, not source)
+outputs/
+data/cache/
+data/processed/
+data/raw/
+scripts/diag_output.txt
+
+# Model weights (large binary files — download on first run)
+*.gguf
+*.gguf.mmp
+*.bin
+*.pt
+*.safetensors
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / frontend build artifacts
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+
+# Research / audit screenshots (generated during sessions)
+outputs/_audit_screenshots/
+
+# Copyrighted papers. Tests that need them fail or skip in a fresh clone.
+samples/benchmark/pdfs/
+samples/regressions/**/source_pdf/
+samples/benchmark/remediated_docx/
+
+# Regression generated outputs
+samples/regressions/**/generated_docx/
+
+# Mathpix binary exports — copyrighted DOCX files and extracted images
+samples/mathpix/**/*.docx
+samples/mathpix/**/images/
+
+# TypeScript incremental build info
+frontend/tsconfig.tsbuildinfo
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Windows
+ehthumbs.db
+$RECYCLE.BIN/
+
+# Design assets and git backups (local reference only)
+*.zip
+*.git.bak
+frontend.git.bak/
+
+# Logs
+*.log
+logs/
+
+# Temp files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Node / Next.js at any depth (existing rules are frontend/-scoped only)
+node_modules/
+.next/
+out/
+.turbo/
+
+# Python tooling
+.tox/
+.nox/
+*.cover
+
+# JetBrains project files
+*.iml
+*.ipr
+*.iws
+
+# macOS
+.AppleDouble
+.LSOverride
+._*
+
+# Merge / patch artifacts
+*.orig
+*.rej

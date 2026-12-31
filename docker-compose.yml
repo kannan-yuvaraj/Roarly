@@ -1,0 +1,58 @@
+# Roarly backend, as deployed on an Oracle Cloud Always Free Ampere VM.
+#
+# Three services: the API, a local Ollama vision model for alt text, and a Cloudflare Tunnel that publishes it over HTTPS
+# without opening a port on the VM or buying a static IP. The tunnel is how
+# the Vercel-hosted frontend reaches this machine, and it is also where
+# Cloudflare Access attaches the login gate.
+
+services:
+  api:
+    build: .
+    image: roarly-api:latest
+    restart: unless-stopped
+    environment:
+      # Origins allowed to call this API. The Vercel production domain plus
+      # local development; add preview domains here if you use them.
+      RAWRS_ALLOWED_ORIGINS: "${RAWRS_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}"
+      # Largest accepted upload, in MB.
+      RAWRS_MAX_UPLOAD_MB: "${RAWRS_MAX_UPLOAD_MB:-200}"
+      # Automatic alt text: the local vision model in the ollama service.
+      RAWRS_OLLAMA_URL: "http://ollama:11434"
+    volumes:
+      # A reviewer's work survives rebuilds because it lives in this volume,
+      # never in the image.
+      - rawrs-outputs:/app/outputs
+    # Published on loopback only. The tunnel reaches it over the compose
+    # network; nothing is exposed to the public internet directly.
+    ports:
+      - "127.0.0.1:8001:8001"
+    depends_on:
+      - ollama
+
+  # Local vision model for alt text (qwen2.5vl:7b, ~6 GB RAM; CPU is fine,
+  # ~2.5 min per image). Pull the model once after the first start:
+  #   docker compose exec ollama ollama pull qwen2.5vl:7b
+  #   docker compose exec ollama ollama pull glm-ocr:q8_0   # OCR re-reading
+  # Without it Roarly still exports; images are flagged for human alt text.
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama-models:/root/.ollama
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      # Created in the Cloudflare Zero Trust dashboard; put it in .env next
+      # to this file. Never commit it.
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in .env}
+    depends_on:
+      - api
+
+volumes:
+  # Named before the product became Roarly. Renaming it would leave every
+  # existing document behind in the old volume.
+  rawrs-outputs:
+  ollama-models:
