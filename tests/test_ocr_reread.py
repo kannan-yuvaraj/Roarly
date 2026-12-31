@@ -13,7 +13,7 @@ from typing import List
 
 import pytest
 
-from conftest import a_scanned_pdf
+from conftest import a_scanned_pdf, paper_is_here
 from src.models.contracts import (
     Document,
     ExtractionMethod,
@@ -130,6 +130,8 @@ class TestGarbledRegions:
 
 def _scanned_document(original: str = GARBLED, bbox=(100.0, 150.0, 480.0, 200.0)) -> Document:
     pdf = a_scanned_pdf()
+    if not paper_is_here(pdf):
+        pytest.skip(f"needs the paper {pdf.name}")
     page = Page(
         page_number=1,
         cleaned_text=f"{CLEAN}\n\n- {original}",

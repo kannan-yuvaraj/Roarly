@@ -98,7 +98,7 @@ npm run dev
 
 ### GitHub Codespaces
 
-The repo includes a Codespaces setup (`.devcontainer/`, 4 cores / 16 GB) that installs the same toolchain CI uses, plus Claude Code. Open it with **Code → Codespaces → Create codespace on main**, or `gh codespace create -R winvinayainfosystemsindia/RAWRS---V1 -m standardLinux32gb`. Ports 8001 (API) and 3000 (frontend) are forwarded. The benchmark PDFs are gitignored (copyrighted), so tests that need them fail there exactly as in CI. A personal GitHub account's free Codespaces allowance covers about 30 hours a month on this machine size. Stop the codespace when you're done.
+The repo includes a Codespaces setup (`.devcontainer/`, 4 cores / 16 GB) that installs the same toolchain CI uses, plus Claude Code. Open it with **Code → Codespaces → Create codespace on main**, or `gh codespace create -R winvinayainfosystemsindia/RAWRS---V1 -m standardLinux32gb`. Ports 8001 (API) and 3000 (frontend) are forwarded. The benchmark PDFs are gitignored (copyrighted), so tests that need them are skipped there exactly as in CI. A personal GitHub account's free Codespaces allowance covers about 30 hours a month on this machine size. Stop the codespace when you're done.
 
 ### Hosted frontend
 
@@ -171,7 +171,7 @@ pytest -q
 
 Equation tests are `tests/test_equation_*.py`. Most need `pandoc` (PATH or `pypandoc-binary`) and skip without it; `test_equation_groundtruth.py` also needs the arXiv samples under `data/cache/equation_samples/` (git-ignored, list in `SOURCES.txt`) and skips without them.
 
-**CI status (2026-09-28, run 36454387742):** backend 2537 passed / **5 failed**, frontend 45 Jest tests passed (15 suites). The 5 failures are all in `tests/test_pipeline.py`; three trace to a stale assertion that predates automatic alt text, two are not yet diagnosed. See `docs/STATUS_REPORT_2026-09-30.md` §4. The full suite takes tens of minutes and needs several GB of RAM — run it in batches.
+**In CI and in a fresh clone** the copyrighted papers are absent, and the tests that need one are skipped with its name (`tests/conftest.py`), so a red run means a real failure. Run the suite in batches: as one process it needs several GB of RAM.
 
 ---
 

@@ -13,8 +13,10 @@ SAMPLE_PDF_DIR/SAMPLE_PDFS pattern from every test file - only the
 highest-value duplicated cases were migrated.
 """
 
+import functools
 import json
 import os
+import re
 from pathlib import Path
 from typing import Dict, List
 
@@ -36,6 +38,8 @@ os.environ.setdefault("RAWRS_LEARNING_SNAPSHOT", "off")
 # A machine with LibreOffice would otherwise add a PDF export + veraPDF run to
 # every pipeline test; tests/test_pdf_export.py exercises it directly.
 os.environ.setdefault("RAWRS_PDF_EXPORT", "off")
+
+from src.pipeline import phase1_pipeline  # noqa: E402  (after the settings above)
 
 BENCHMARK_DIR = Path(__file__).resolve().parents[1] / "samples" / "benchmark" / "pdfs"
 MANIFEST_PATH = Path(__file__).resolve().parents[1] / "samples" / "benchmark" / "manifest.json"
@@ -63,13 +67,62 @@ def benchmark_pdfs_without(capability: str) -> List[Path]:
     return [BENCHMARK_DIR / name for name in names]
 
 
+def paper_is_here(path: Path) -> bool:
+    """False for a paper that is not in this copy, or is only its Git LFS placeholder."""
+    if not path.is_file():
+        return False
+    with path.open("rb") as handle:
+        return b"%PDF" in handle.read(1024)
+
+
+_PAPER_PATH = re.compile(r"[^'\"\n]*?(?:benchmark[\\/]+pdfs|source_pdf)[\\/]+[^'\"\n]+?\.pdf")
+
+
+def missing_paper(message: str) -> str:
+    """The name of an absent paper that an error names, or "" if it names none or the paper is here."""
+    for found in _PAPER_PATH.findall(message):
+        path = Path(re.sub(r"^.*?(?:not found|no such file): *", "", found.replace("\\\\", "\\")))
+        if not paper_is_here(path):
+            return path.name
+    return ""
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    """The papers are not in the repository, so a test that stops for want of one is skipped, not failed."""
+    report = (yield).get_result()
+    if report.failed and call.excinfo is not None:
+        name = missing_paper(str(call.excinfo.value))
+        if name:
+            report.outcome = "skipped"
+            report.longrepr = (str(item.path), item.location[1] or 0, f"Skipped: needs the paper {name}")
+
+
+# The pipeline reports a missing file as a failed run instead of raising, so
+# the hook above never sees it. Wrapped here, before any test file imports it.
+_run_pipeline = phase1_pipeline.run_pipeline
+
+
+@functools.wraps(_run_pipeline)
+def _run_pipeline_if_paper_is_here(pdf_path, *args, **kwargs):
+    if name := missing_paper(str(pdf_path)):
+        pytest.skip(f"needs the paper {name}")
+    return _run_pipeline(pdf_path, *args, **kwargs)
+
+
+phase1_pipeline.run_pipeline = _run_pipeline_if_paper_is_here
+
+
 def _smallest(paths: List[Path]) -> Path:
     # Smallest-by-size, not alphabetically-first: several call sites run
     # real OCR (enable_ocr=True) against whatever this resolves to, so
     # picking the cheapest matching fixture keeps those tests fast and
     # avoids silently swapping in an expensive new corpus addition (e.g.
     # a 32MB scanned PDF) just because it happens to sort first.
-    return min(paths, key=lambda path: path.stat().st_size)
+    # With no papers installed it still names one, so a test file loads and
+    # only the tests that open the paper are skipped.
+    here = [path for path in paths if paper_is_here(path)]
+    return min(here, key=lambda path: path.stat().st_size) if here else paths[0]
 
 
 def a_scanned_pdf() -> Path:

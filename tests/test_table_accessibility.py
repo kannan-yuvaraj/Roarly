@@ -13,6 +13,7 @@ Covers:
 """
 
 import io
+import tempfile
 import os
 import zipfile
 from datetime import datetime, timezone
@@ -446,8 +447,7 @@ class TestDocxGeneratorTableId:
         md = build_markdown(doc)
         assert "<!-- table-id:" in md, "markdown must have table-id comment"
 
-        buf_path = Path("C:/Users/WVF-D/AppData/Local/Temp/claude/test_table_docx.docx")
-        buf_path.parent.mkdir(parents=True, exist_ok=True)
+        buf_path = Path(tempfile.mkdtemp()) / "test_table_docx.docx"
         generate_docx(doc, md, output_path=buf_path)
 
         buf = io.BytesIO(buf_path.read_bytes())

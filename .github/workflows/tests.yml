@@ -7,8 +7,8 @@
 # Not covered here:
 #   - real_docling / real_surya: real OCR runs, minutes per page.
 #   - samples/benchmark/pdfs/ is gitignored (copyrighted), so tests that
-#     need those PDFs cannot pass in CI; compare against the first run's
-#     baseline rather than expecting all-green.
+#     need those PDFs are skipped here (tests/conftest.py). A failure is
+#     a real one.
 
 name: Tests
 

@@ -68,7 +68,7 @@ frontend/build/
 # Research / audit screenshots (generated during sessions)
 outputs/_audit_screenshots/
 
-# Copyrighted papers. Tests that need them fail or skip in a fresh clone.
+# Copyrighted papers. Tests that need them are skipped in a fresh clone.
 samples/benchmark/pdfs/
 samples/regressions/**/source_pdf/
 samples/benchmark/remediated_docx/
