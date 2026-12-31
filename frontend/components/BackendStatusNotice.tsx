@@ -16,7 +16,7 @@ type Status = "checking" | "online" | "offline";
 const BANNER = "view-in no-print bg-accent text-accent-contrast";
 const ENGINE_WORDS: Partial<Record<EngineState, string>> = {
   starting: "Getting Roarly ready on your computer. The first time it has about 35 MB to fetch, so give it a minute. After that it’s quick.",
-  failed: "Roarly stopped working in this browser. Check your connection and reload the page. If it happens again, try an up-to-date Chrome, Edge, Firefox or Safari, or a shorter PDF.",
+  failed: "Roarly isn’t working in this browser. Check your connection and reload the page. If it happens again, open this page in an up-to-date Chrome, Edge, Firefox or Safari, or try a shorter PDF.",
 };
 
 /** The public site has no server; Roarly loads into the page instead (lib/engine.ts). */

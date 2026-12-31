@@ -27,7 +27,8 @@ function setState(next: EngineState) {
 }
 
 const json = (status: number, body: unknown): Answer => ({ status, headers: [["content-type", "application/json"]], body: JSON.stringify(body) });
-const NOT_STARTED = json(503, { detail: "Roarly couldn't start in this browser. Reload the page, or try an up-to-date Chrome, Edge, Firefox or Safari." });
+export const CANT_START = "Roarly couldn't start in this browser. Reload the page, or open it in an up-to-date Chrome, Edge, Firefox or Safari.";
+const NOT_STARTED = json(503, { detail: CANT_START });
 
 let worker: Worker | null = null;
 let count = 0;
@@ -107,15 +108,16 @@ let started: Promise<void> | null = null;
 /** Resolves once requests reach the engine. It loads on the first call, not with the page. */
 export function engineReady(): Promise<void> {
   if (!IN_BROWSER || typeof window === "undefined") return Promise.resolve();
-  return (started ??= start());
+  // Private windows and the browsers inside chat apps may refuse service workers.
+  return (started ??= start().catch((error) => {
+    setState("failed");
+    throw error;
+  }));
 }
 
 async function start() {
   const { serviceWorker, locks } = navigator;
-  if (!serviceWorker || !locks) {
-    setState("failed");
-    throw new Error("This browser is missing what Roarly needs");
-  }
+  if (!serviceWorker || !locks) throw new Error("This browser is missing what Roarly needs");
   serviceWorker.addEventListener("message", ({ data, ports }) => {
     if (!worker) return; // another tab runs the engine
     ports[0].postMessage("taken");

@@ -1,6 +1,6 @@
 "use client";
 
-import { IN_BROWSER } from "@/lib/engine";
+import { engineReady, IN_BROWSER } from "@/lib/engine";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -65,6 +65,7 @@ export default function UploadPage() {
     }
     setError(files.length > 1 ? `Took “${file.name}”. To fix several at once, open “More ways to add a document”.` : null);
     setPdfFile(file);
+    engineReady().catch(() => undefined); // a head start on the download; a failure shows at the top
     // The drop zone is about to disappear; keep the keyboard where the work is.
     requestAnimationFrame(() => runRef.current?.focus());
   }, []);

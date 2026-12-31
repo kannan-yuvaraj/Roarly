@@ -4,6 +4,10 @@
 
 <h3 align="center">Some people read with their ears. Most PDFs forget that.</h3>
 
+<h2 align="center"><a href="https://roarly-beta.vercel.app">Try it now: roarly-beta.vercel.app</a></h2>
+
+<p align="center">Free, no account, and your PDF never leaves your computer.</p>
+
 <p align="center">
   <a href="#guess-what-you-are-hearing">Play a guessing game</a> &nbsp;·&nbsp;
   <a href="#how-it-works">How it works</a> &nbsp;·&nbsp;
@@ -139,8 +143,10 @@ This is a 6 GB download, and your computer needs about that much memory free. Ro
 
 ## Good to know
 
-- **Your files stay with you.** Run it on your own computer and your documents stay there.
-- **There is no login.** Anyone who can reach your copy can open everything in it, so don't put it on the open internet as it is.
+- **Your files stay with you.** The [website](https://roarly-beta.vercel.app) does all the work inside your browser. Nothing is sent to us, because there is no "us" to send it to.
+- **The website can't do everything.** It can't read scans, suggest picture descriptions or make accessible PDFs. The version you [run yourself](#run-it) can.
+- **The website remembers per browser.** Your documents are on that one device, and clearing the browser's data removes them. Download what you want to keep.
+- **Running your own copy? There is no login.** Anyone who can reach it can open everything in it, so don't put that version on the open internet.
 - **It won't be perfect.** No tool can promise that. For something important, listen to it once from start to finish.
 - **The lion is hiding things.** Press his nose. Then do it again. Then type `roar`.
 

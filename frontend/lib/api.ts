@@ -6,7 +6,7 @@
  * invents a field the backend doesn't actually return.
  */
 
-import { engineReady, IN_BROWSER } from "@/lib/engine";
+import { CANT_START, engineReady, IN_BROWSER } from "@/lib/engine";
 
 const API_BASE_URL = IN_BROWSER
   ? ""
@@ -14,7 +14,9 @@ const API_BASE_URL = IN_BROWSER
 
 /** fetch(), once there is something to answer it. */
 async function send(url: string, init?: RequestInit): Promise<Response> {
-  await engineReady();
+  await engineReady().catch(() => {
+    throw new ApiError(503, CANT_START);
+  });
   return fetch(url, init);
 }
 

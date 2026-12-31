@@ -10,7 +10,7 @@ Roarly is the new name of RAWRS. Hosted addresses, `RAWRS_*` variables and the `
 
 ## The public site: no server at all
 
-The public site runs Roarly **inside each visitor's browser**. The Python in `src/` is unchanged: it runs on [Pyodide](https://pyodide.org) (Python compiled for browsers) with PyMuPDF's own browser build. A visitor's PDF is never sent anywhere, there is nothing to log in to, and hosting is a set of static files.
+The public site, <https://roarly-beta.vercel.app>, runs Roarly **inside each visitor's browser**. The Python in `src/` is unchanged: it runs on [Pyodide](https://pyodide.org) (Python compiled for browsers) with PyMuPDF's own browser build. A visitor's PDF is never sent anywhere, there is nothing to log in to, and hosting is a set of static files.
 
 | Part | Does |
 |---|---|
@@ -31,7 +31,7 @@ $env:NEXT_PUBLIC_IN_BROWSER = "1"; npm run build; npm start -- --port 3100
 
 **Differences from the full version:** no scanned pages, no automatic picture descriptions, no accessible-PDF export, and Mathpix equations are flagged instead of converted. Documents live in one browser on one device. The first use fetches about 35 MB (17 MB more for the first e-book).
 
-**Measured 2027-01-01** (desktop, Chromium): first use 11 s to load on a fast connection, later visits 7 s; 18-page paper 24 s, 28-page paper 38 s. Word check 8,991/8,991 and 20,880/20,880.
+**Measured 2027-01-01** (desktop, Chromium): first use 11 s to load on a fast connection, later visits 7 s (the live site took 20 to 30 s for a first visit from a home connection); 18-page paper 24 s, 28-page paper 38 s. Word check 8,991/8,991 and 20,880/20,880.
 
 **Outside services at run time:** `cdn.jsdelivr.net` (Python itself) and `unpkg.com` (the e-book converter). They see a visitor's address as any download site does, never a document.
 

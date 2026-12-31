@@ -13,7 +13,7 @@
 | **CI is red** | 5 failures in `tests/test_pipeline.py` (run 36454387742). 3 trace to a stale assertion: `IMAGE_004` fires only for *pending* alt text, and automatic alt text (`054a891`) means images are no longer pending. 2 (`TestStructureDetectionDoesNotChangeExistingOutputs`) undiagnosed | `docs/STATUS_REPORT_2026-09-30.md` §4 |
 | No authentication, one in-memory worker, no concurrency control | Blocks any multi-user hosting | `docs/DEPLOYMENT.md` |
 | Licences unresolved | PyMuPDF is AGPL-3.0; Surya weights and `qwen2.5vl:3b` have non-commercial or revenue-capped terms; pandoc (bundled by `pypandoc-binary` for equations) is GPL-2; the repo has no `LICENSE` file | `docs/STATUS_REPORT_2026-09-30.md` §7 |
-| Nothing is deployed | Oracle route needs a card and now offers 2 OCPU / 12 GB | `docs/DEPLOYMENT.md` |
+| The public site is the in-browser version | No scans, automatic alt text, accessible PDF or Mathpix equations; needs service workers, so some private windows and in-app browsers can't run it; not tested in Firefox or Safari | `docs/DEPLOYMENT.md` |
 
 ## Purpose
 
