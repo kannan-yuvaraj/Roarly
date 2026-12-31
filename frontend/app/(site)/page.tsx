@@ -1,5 +1,6 @@
 "use client";
 
+import { IN_BROWSER } from "@/lib/engine";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -170,7 +171,7 @@ export default function UploadPage() {
                     disabled={isProcessing}
                   />
                   <button ref={runRef} type="button" onClick={handleRun} disabled={isProcessing} className="btn btn-primary mt-4 min-h-14 w-full text-lg">
-                    {isProcessing ? "Sending your PDF…" : "Fix my document"}
+                    {isProcessing ? (IN_BROWSER ? "Opening your PDF…" : "Sending your PDF…") : "Fix my document"}
                   </button>
                 </>
               ) : (
@@ -180,7 +181,9 @@ export default function UploadPage() {
                 </DropZone>
               )}
 
-              <p className="mt-4 text-[0.9375rem] text-text-secondary">No account needed. Delete your file whenever you like, and it’s gone for good.</p>
+              <p className="mt-4 text-[0.9375rem] text-text-secondary">{IN_BROWSER
+                  ? "No account needed, and your PDF never leaves your computer. Roarly works right here in your browser."
+                  : "No account needed. Delete your file whenever you like, and it’s gone for good."}</p>
 
               {error && <p role="alert" className="rise mt-4 border-l-4 border-danger py-1 pl-4 font-semibold text-danger">{error}</p>}
 
@@ -192,7 +195,7 @@ export default function UploadPage() {
                   <div>
                     <h3 className="font-bold">Several PDFs at once</h3>
                     <p className="mb-3 mt-1 text-[0.9375rem] text-text-secondary">
-                      They wait in line and are fixed one after another. Once they’re all sent you can close this page: they’ll be under My documents.
+                      They wait in line and are fixed one after another. {IN_BROWSER ? "Keep this page open until they’re done, then find them under My documents." : "Once they’re all sent you can close this page: they’ll be under My documents."}
                     </p>
                     <BatchUpload />
                   </div>

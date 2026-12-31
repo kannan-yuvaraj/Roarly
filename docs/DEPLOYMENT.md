@@ -8,6 +8,35 @@ Roarly is the new name of RAWRS. Hosted addresses, `RAWRS_*` variables and the `
 
 ---
 
+## The public site: no server at all
+
+The public site runs Roarly **inside each visitor's browser**. The Python in `src/` is unchanged: it runs on [Pyodide](https://pyodide.org) (Python compiled for browsers) with PyMuPDF's own browser build. A visitor's PDF is never sent anywhere, there is nothing to log in to, and hosting is a set of static files.
+
+| Part | Does |
+|---|---|
+| `frontend/scripts/pack-engine.mjs` | Before every build: packs `src/` and four checked PyPI packages into `frontend/public/engine/` (not in git) |
+| `frontend/public/engine/worker.js` | Loads Python, answers requests one at a time, saves to the browser's storage before each answer |
+| `frontend/public/engine/boot.py` | Replaces what a browser lacks (threads, scan readers, AI model), then loads the normal FastAPI app |
+| `frontend/public/sw.js` | Catches `/api/...` requests and hands them to the tab that runs the engine |
+| `frontend/lib/engine.ts` | Starts all of that on the first request; one engine for all open tabs |
+
+It is on when `NEXT_PUBLIC_IN_BROWSER=1`, and by default on Vercel unless `NEXT_PUBLIC_API_BASE_URL` names a server. To try it locally:
+
+```powershell
+cd frontend
+$env:NEXT_PUBLIC_IN_BROWSER = "1"; npm run build; npm start -- --port 3100
+```
+
+**Deploy:** import the GitHub repository into Vercel with **Root Directory** `frontend`. No settings or keys are needed. After that every push to `main` deploys.
+
+**Differences from the full version:** no scanned pages, no automatic picture descriptions, no accessible-PDF export, and Mathpix equations are flagged instead of converted. Documents live in one browser on one device. The first use fetches about 35 MB (17 MB more for the first e-book).
+
+**Measured 2027-01-01** (desktop, Chromium): first use 11 s to load on a fast connection, later visits 7 s; 18-page paper 24 s, 28-page paper 38 s. Word check 8,991/8,991 and 20,880/20,880.
+
+**Outside services at run time:** `cdn.jsdelivr.net` (Python itself) and `unpkg.com` (the e-book converter). They see a visitor's address as any download site does, never a document.
+
+---
+
 ## Why the backend is not on Vercel
 
 | the backend needs | Vercel serverless allows |

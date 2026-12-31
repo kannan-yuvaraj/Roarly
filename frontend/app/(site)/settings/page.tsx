@@ -1,5 +1,6 @@
 "use client";
 
+import { IN_BROWSER } from "@/lib/engine";
 import { useEffect, useState } from "react";
 import { api, ApiError, type AiStatus } from "@/lib/api";
 import { Glide } from "@/components/motion";
@@ -107,7 +108,7 @@ export default function SettingsPage() {
         <summary className="cursor-pointer select-none text-lg font-bold underline underline-offset-4">For whoever runs this site</summary>
         <dl className="mt-5 grid gap-x-8 gap-y-3 border-l-4 border-border-strong pl-5 sm:grid-cols-[auto_1fr]">
           <dt className="font-bold">Server address</dt>
-          <dd className="break-all font-mono text-[0.9375rem]">{api.baseUrl}</dd>
+          <dd className="break-all font-mono text-[0.9375rem]">{IN_BROWSER ? "None. Roarly runs inside this browser." : api.baseUrl}</dd>
           <dt className="font-bold">Picture descriptions</dt>
           <dd role="status">
             {!aiStatus && !aiError && <span className="skeleton inline-block h-5 w-48 align-middle"><span className="sr-only">Checking…</span></span>}
@@ -122,10 +123,10 @@ export default function SettingsPage() {
           <dt className="font-bold">Version</dt>
           <dd className="tabular-nums">{pkg.version}</dd>
         </dl>
-        <p className="mt-4 max-w-[60ch] pl-6 text-[0.9375rem] text-text-secondary">
+        {!IN_BROWSER && <p className="mt-4 max-w-[60ch] pl-6 text-[0.9375rem] text-text-secondary">
           The address is fixed when the site is built, with <code className="font-mono">NEXT_PUBLIC_API_BASE_URL</code>.
           Documents are sent to that server and nowhere else.
-        </p>
+        </p>}
       </details>
     </div>
   );

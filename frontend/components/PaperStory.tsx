@@ -1,5 +1,6 @@
 "use client";
 
+import { IN_BROWSER } from "@/lib/engine";
 import { useRef, useState, type CSSProperties } from "react";
 import { FILL, LionFeatures, LionGlasses, LionHead, STRIPS } from "@/components/brand/PaperLion";
 import { SpokenLine } from "@/components/SpokenLine";
@@ -9,7 +10,7 @@ import { clamp01, useScrollPlace } from "@/lib/hooks/useScrollPlace";
 // its lines of text, and the lines become the mane of a lion that reads aloud.
 // The steps are an ordinary list beside it, so nothing depends on the picture.
 const STEPS = [
-  { title: "Give it your PDF.", text: "Anything from a letter to a textbook, even one that was scanned. To a listener it is still one flat sheet." },
+  { title: "Give it your PDF.", text: `Anything from a letter to a textbook${IN_BROWSER ? "" : ", even one that was scanned"}. To a listener it is still one flat sheet.` },
   { title: "Answer a few questions.", text: "Roarly takes the page apart, line by line, and asks about the bits it isn’t sure of. “What does this picture show?” is about as hard as it gets." },
   { title: "Take home a Word file.", text: "Now it has a voice. Listen to it first if you like, then download it and send it to anyone." },
 ];

@@ -1,5 +1,6 @@
 "use client";
 
+import { IN_BROWSER, saveFile } from "@/lib/engine";
 import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -348,7 +349,7 @@ function DocumentWorkspaceContent({ jobId }: { jobId: string }) {
     { id: "report", label: "Open the printable report", group: "Action", run: () => router.push(`/documents/${jobId}/report`) },
     ...downloads
       .filter(([available]) => available)
-      .map(([, kind, label]) => ({ id: kind, label, group: "Action", run: () => window.location.assign(api.downloadUrl(jobId, kind)) })),
+      .map(([, kind, label]) => ({ id: kind, label, group: "Action", run: () => (IN_BROWSER && jobId !== DEMO_JOB_ID ? void saveFile(api.downloadUrl(jobId, kind)) : window.location.assign(api.downloadUrl(jobId, kind))) })),
     { id: "guide", label: "Back to the simple steps", group: "Action", run: () => setAllTools(false) },
     { id: "document", label: "The document, with all tools", group: "Tool", run: () => openTool() },
     ...specialViews.map((view) => ({ id: `view-${view.id}`, label: view.label, group: "Tool", run: () => openTool(view.id) })),
@@ -541,8 +542,11 @@ function DocumentWorkspaceContent({ jobId }: { jobId: string }) {
       {job.status === "failed" && (
         <div role="alert" className="shrink-0 border-b border-danger/30 bg-danger/10 px-4 py-2">
           <div className="text-[0.9375rem] font-semibold text-danger">
-            Roarly couldn&apos;t finish this document. You can see how far it got, or try the PDF again.
-            {(job.failed_stage || job.error_message) && (
+            {/* With no failed stage, the in-browser version says why in plain words. */}
+            {IN_BROWSER && !job.failed_stage
+              ? job.error_message
+              : "Roarly couldn’t finish this document. You can see how far it got, or try the PDF again."}
+            {!(IN_BROWSER && !job.failed_stage) && (job.failed_stage || job.error_message) && (
               <details className="font-normal">
                 <summary className="cursor-pointer underline underline-offset-2">Details for whoever runs this site</summary>
                 {job.failed_stage && `Stopped at: ${job.failed_stage}. `}
@@ -554,7 +558,7 @@ function DocumentWorkspaceContent({ jobId }: { jobId: string }) {
       )}
       {/* Partial-load banner (P0-4) - an errored result slice must never be
           silently rendered as an empty one. */}
-      {state.loadErrors.length > 0 && (
+      {state.loadErrors.length > 0 && !(IN_BROWSER && job.status === "failed") && (
         <div
           role="alert"
           className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-warning/40 bg-warning/10 px-4 py-2"
@@ -617,9 +621,10 @@ function DocumentWorkspaceContent({ jobId }: { jobId: string }) {
                 </h2>
                 <p className="mb-6 mt-2 max-w-[52ch] text-text-secondary">
                   {job.status === "queued" && "Roarly fixes one document at a time, and yours is in the queue. "}
-                  A short PDF takes a few seconds. Scanned pages take about 20 seconds each, and pictures two or three
-                  minutes. No need to wait here: it will be under{" "}
-                  <Link href="/documents" className="link">My documents</Link> when it&apos;s done.
+                  {IN_BROWSER
+                    ? "A short PDF takes a few seconds, and a long one a minute or two. Keep this page open until it’s done. After that it’s under "
+                    : "A short PDF takes a few seconds. Scanned pages take about 20 seconds each, and pictures two or three minutes. No need to wait here: it will be under "}
+                  <Link href="/documents" className="link">My documents</Link>{IN_BROWSER ? ", in this browser." : " when it\u2019s done."}
                 </p>
                 <PipelineView status={job.status} lastStage={job.last_completed_stage} />
                 <p role="status" className="sr-only">

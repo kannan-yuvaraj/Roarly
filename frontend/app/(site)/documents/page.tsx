@@ -1,5 +1,6 @@
 "use client";
 
+import { IN_BROWSER } from "@/lib/engine";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { api, DEMO_JOB_ID, type JobStatus, type JobSummary } from "@/lib/api";
@@ -181,6 +182,7 @@ export default function DocumentsDashboard() {
         <Link href="/" className="btn btn-primary">Add a document</Link>
       </div>
       <p role="status" className="sr-only">{announcement}</p>
+      {IN_BROWSER && <p className="mt-4 max-w-[60ch] text-text-secondary">Kept in this browser, on this computer. Nobody else can see them. Download what you want to keep, because clearing your browser’s data removes them.</p>}
 
       {!!jobs?.length && (
         <section aria-label="Find a document" className="mb-3 mt-9">

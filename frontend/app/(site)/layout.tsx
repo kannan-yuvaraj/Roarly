@@ -37,6 +37,11 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                 </Link>
               </li>
             ))}
+            <li>
+              <a href="https://github.com/kannan-yuvaraj/Roarly" className="inline-block py-1 underline decoration-border-strong underline-offset-4 hover:decoration-2 hover:decoration-text-primary">
+                Roarly’s source code
+              </a>
+            </li>
           </ul>
         </div>
         <FoldedCorner />

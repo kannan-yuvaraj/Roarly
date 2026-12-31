@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "engine": "node scripts/pack-engine.mjs",
+    "prebuild": "npm run engine",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

@@ -6,8 +6,17 @@
  * invents a field the backend doesn't actually return.
  */
 
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "") ?? "http://127.0.0.1:8001";
+import { engineReady, IN_BROWSER } from "@/lib/engine";
+
+const API_BASE_URL = IN_BROWSER
+  ? ""
+  : process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "") ?? "http://127.0.0.1:8001";
+
+/** fetch(), once there is something to answer it. */
+async function send(url: string, init?: RequestInit): Promise<Response> {
+  await engineReady();
+  return fetch(url, init);
+}
 
 export type JobStatus = "queued" | "processing" | "complete" | "failed";
 
@@ -505,7 +514,7 @@ export function demoFile(path: string): string | null {
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const demo = demoFile(path);
   if (demo && (init?.method ?? "GET") !== "GET") throw new ApiError(403, DEMO_READ_ONLY_MESSAGE);
-  const response = await fetch(demo ?? `${API_BASE_URL}${path}`, init);
+  const response = demo ? await fetch(demo, init) : await send(`${API_BASE_URL}${path}`, init);
   if (!response.ok) {
     let detail = response.statusText;
     try {
@@ -527,7 +536,7 @@ export const api = {
    *  and is often off; this lets the UI say so instead of failing quietly. */
   async isBackendReachable(timeoutMs = 5000): Promise<boolean> {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/health`, { signal: AbortSignal.timeout(timeoutMs) });
+      const response = await send(`${API_BASE_URL}/api/health`, { signal: AbortSignal.timeout(timeoutMs) });
       return response.ok;
     } catch {
       return false;
@@ -567,7 +576,7 @@ export const api = {
   /** Permanently delete a document: the upload, its outputs and every review decision. */
   async deleteDocument(jobId: string): Promise<void> {
     if (jobId === DEMO_JOB_ID) throw new ApiError(403, DEMO_READ_ONLY_MESSAGE);
-    const response = await fetch(`${API_BASE_URL}/api/documents/${jobId}`, { method: "DELETE" });
+    const response = await send(`${API_BASE_URL}/api/documents/${jobId}`, { method: "DELETE" });
     // Already gone is the outcome that was asked for.
     if (response.ok || response.status === 404) return;
     const body = await response.json().catch(() => null);
@@ -619,7 +628,7 @@ export const api = {
   /** Add active review time; keepalive so it survives the tab closing. Never throws. */
   postReviewTime(jobId: string, strictSeconds: number, looseSeconds: number): void {
     if (jobId === DEMO_JOB_ID) return;
-    fetch(`${API_BASE_URL}/api/documents/${jobId}/review-time`, {
+    send(`${API_BASE_URL}/api/documents/${jobId}/review-time`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ strict_seconds: strictSeconds, loose_seconds: looseSeconds }),
@@ -629,7 +638,7 @@ export const api = {
 
   async deleteFinalDocxReview(jobId: string): Promise<void> {
     if (jobId === DEMO_JOB_ID) throw new ApiError(403, DEMO_READ_ONLY_MESSAGE);
-    const response = await fetch(`${API_BASE_URL}/api/documents/${jobId}/final-docx`, { method: "DELETE" });
+    const response = await send(`${API_BASE_URL}/api/documents/${jobId}/final-docx`, { method: "DELETE" });
     if (!response.ok && response.status !== 404) throw new ApiError(response.status, response.statusText);
   },
 
@@ -703,7 +712,7 @@ export const api = {
   /** The DOCX a Markdown draft would produce, without saving it. */
   async previewDocx(jobId: string, content: string, signal?: AbortSignal): Promise<ArrayBuffer> {
     if (jobId === DEMO_JOB_ID) throw new ApiError(403, DEMO_READ_ONLY_MESSAGE);
-    const response = await fetch(`${API_BASE_URL}/api/documents/${jobId}/docx-preview`, {
+    const response = await send(`${API_BASE_URL}/api/documents/${jobId}/docx-preview`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ content }),
@@ -788,7 +797,7 @@ export const api = {
 
   async deleteTable(jobId: string, tableId: string): Promise<void> {
     if (jobId === DEMO_JOB_ID) throw new ApiError(403, DEMO_READ_ONLY_MESSAGE);
-    const response = await fetch(
+    const response = await send(
       `${API_BASE_URL}/api/documents/${jobId}/tables/${tableId}`,
       { method: "DELETE" }
     );

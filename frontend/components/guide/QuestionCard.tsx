@@ -172,7 +172,7 @@ function PictureQuestion({ image, jobId, aiStatus, later }: { image: ImageItem; 
                 {suggested ? "Write a different one" : "Write one for me (2 to 3 minutes)"}
               </button>
             ) : (
-              <p className="py-2 text-sm text-text-secondary">Roarly can&apos;t write descriptions on this server at the moment.</p>
+              <p className="py-2 text-sm text-text-secondary">Roarly can&apos;t write descriptions here at the moment.</p>
             )}
             <button type="button" disabled={saving} onClick={() => review("mark_complex")} className="link min-h-10">It needs a longer explanation</button>
             <button type="button" disabled={saving} onClick={() => review("skip")} className="link min-h-10">Leave it without one</button>

@@ -43,3 +43,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# made by scripts/pack-engine.mjs
+/public/engine/source.json
+/public/engine/*.whl

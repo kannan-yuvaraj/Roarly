@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // On Vercel there is no Roarly server unless one is named, so Roarly runs
+  // inside each visitor's browser instead (lib/engine.ts).
+  env: {
+    NEXT_PUBLIC_IN_BROWSER:
+      process.env.NEXT_PUBLIC_IN_BROWSER ?? (process.env.VERCEL && !process.env.NEXT_PUBLIC_API_BASE_URL ? "1" : ""),
+  },
   // Next.js 16 blocks cross-origin dev requests (including the
   // webpack-hmr WebSocket) by default. Without this, opening the dev
   // server via 127.0.0.1 or a LAN IP (anything other than the exact

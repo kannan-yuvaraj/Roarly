@@ -1,3 +1,4 @@
+import { IN_BROWSER } from "@/lib/engine";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DEMO_JOB_ID } from "@/lib/api";
@@ -11,7 +12,7 @@ const QUESTIONS: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "How long does it take?",
-    a: "A few seconds for a short PDF. Scanned pages take about 20 seconds each, and every picture Roarly describes for you adds two or three minutes. You can close the page; the document waits for you under My documents.",
+    a: IN_BROWSER ? "A few seconds for a short PDF, and a minute or two for a long one. The very first time, Roarly also needs a moment to load. Keep the page open until your document is done." : "A few seconds for a short PDF. Scanned pages take about 20 seconds each, and every picture Roarly describes for you adds two or three minutes. You can close the page; the document waits for you under My documents.",
   },
   {
     q: "Will it change my document’s words?",
@@ -23,8 +24,14 @@ const QUESTIONS: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "Where does my document go?",
-    a: "To the Roarly server named in Settings, and nowhere else. Delete it under My documents and the PDF, everything made from it and all your answers are removed for good.",
+    a: IN_BROWSER ? "Nowhere. Roarly runs inside your own browser, so your PDF is never sent to anyone. Your documents are kept in this browser, on this computer: you won’t see them on another one, and clearing your browser’s data removes them, so download what you want to keep." : "To the Roarly server named in Settings, and nowhere else. Delete it under My documents and the PDF, everything made from it and all your answers are removed for good.",
   },
+  ...(IN_BROWSER
+    ? [{
+        q: "Can it read a scan?",
+        a: "Not on this website. A scan is a photograph of a page, and reading one takes more than a browser can do. The full version of Roarly, which is free to run on your own computer, can. It also writes picture descriptions for you.",
+      }]
+    : []),
   {
     q: "Is a finished document guaranteed to be accessible?",
     a: "No tool can promise that. Roarly checks what can be checked and asks a person about the rest. For something important, listen to it once from start to finish.",

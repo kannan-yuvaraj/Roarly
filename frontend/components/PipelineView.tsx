@@ -1,3 +1,4 @@
+import { IN_BROWSER } from "@/lib/engine";
 import type { JobStatus } from "@/lib/api";
 import { LionMark } from "@/components/brand/Logo";
 
@@ -5,7 +6,7 @@ import { LionMark } from "@/components/brand/Logo";
 // backend reports each one as it finishes, so what this shows is what happened.
 const STAGES = [
   { id: "parse_pdf", label: "Opening the PDF" },
-  { id: "extract_text", label: "Reading the words, scans included" },
+  { id: "extract_text", label: IN_BROWSER ? "Reading the words" : "Reading the words, scans included" },
   { id: "detect_structure", label: "Working out columns and footnotes" },
   { id: "extract_images", label: "Looking at the pictures" },
   { id: "detect_headings", label: "Finding the headings" },

@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { api, DEMO_JOB_ID } from "@/lib/api";
+import { engineState, IN_BROWSER, onEngineState, type EngineState } from "@/lib/engine";
 
 // Documents are processed by a separate server that may be off (a laptop
 // server run on request, or a host that is restarting). When it cannot be
@@ -12,7 +13,27 @@ import { api, DEMO_JOB_ID } from "@/lib/api";
 
 type Status = "checking" | "online" | "offline";
 
+const BANNER = "view-in no-print bg-accent text-accent-contrast";
+const ENGINE_WORDS: Partial<Record<EngineState, string>> = {
+  starting: "Getting Roarly ready on your computer. The first time it has about 35 MB to fetch, so give it a minute. After that it’s quick.",
+  failed: "Roarly stopped working in this browser. Check your connection and reload the page. If it happens again, try an up-to-date Chrome, Edge, Firefox or Safari, or a shorter PDF.",
+};
+
+/** The public site has no server; Roarly loads into the page instead (lib/engine.ts). */
+function EngineNotice() {
+  const words = ENGINE_WORDS[useSyncExternalStore(onEngineState, engineState, () => "off" as const)];
+  return (
+    <div role="status">
+      {words && <p className={`${BANNER} px-5 py-3 text-center font-semibold sm:px-8`}>{words}</p>}
+    </div>
+  );
+}
+
 export function BackendStatusNotice() {
+  return IN_BROWSER ? <EngineNotice /> : <ServerNotice />;
+}
+
+function ServerNotice() {
   const [status, setStatus] = useState<Status>("checking");
   const [rechecking, setRechecking] = useState(false);
   const pathname = usePathname();
@@ -45,7 +66,7 @@ export function BackendStatusNotice() {
   }
 
   return (
-    <section aria-labelledby="backend-offline-heading" className="view-in no-print bg-accent text-accent-contrast">
+    <section aria-labelledby="backend-offline-heading" className={BANNER}>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-5 py-3 sm:px-8">
         <div className="min-w-0 flex-1 basis-80">
           <h2 id="backend-offline-heading" className="text-base font-bold">
