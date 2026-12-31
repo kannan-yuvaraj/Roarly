@@ -90,7 +90,7 @@ You also need [Python](https://www.python.org/downloads/) 3.11 or newer, and a f
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.lock
+.venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m uvicorn src.api.main:app --port 8001
 ```
 
