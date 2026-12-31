@@ -1,0 +1,258 @@
+[
+  {
+    "name": "1. Nature of Enquiry.pdf",
+    "canonical_count": 30,
+    "pdf_candidate_count": 35,
+    "before": {
+      "finding_count": 9,
+      "kinds": {
+        "text_correction": 4,
+        "missing_from_package": 5
+      },
+      "avg_confidence": 0.9454,
+      "min_confidence": 0.7038,
+      "elapsed_s": 0.938
+    },
+    "after": {
+      "finding_count": 9,
+      "kinds": {
+        "text_correction": 4,
+        "missing_from_package": 5
+      },
+      "avg_confidence": 0.9454,
+      "min_confidence": 0.7038,
+      "elapsed_s": 0.656,
+      "ocr_calls": 0
+    }
+  },
+  {
+    "name": "1.Aims of Education and the teacher_Dhankar_PhilPers (1).pdf",
+    "canonical_count": 1,
+    "pdf_candidate_count": 2,
+    "before": {
+      "finding_count": 3,
+      "kinds": {
+        "text_correction": 1,
+        "missing_from_package": 1,
+        "level_mismatch": 1
+      },
+      "avg_confidence": 0.7,
+      "min_confidence": 0.7,
+      "elapsed_s": 0.015
+    },
+    "after": {
+      "finding_count": 3,
+      "kinds": {
+        "text_correction": 1,
+        "missing_from_package": 1,
+        "level_mismatch": 1
+      },
+      "avg_confidence": 0.7,
+      "min_confidence": 0.7,
+      "elapsed_s": 0.032,
+      "ocr_calls": 0
+    }
+  },
+  {
+    "name": "2. Social research strategies Bryman.pdf",
+    "canonical_count": 53,
+    "pdf_candidate_count": 0,
+    "before": {
+      "finding_count": 53,
+      "kinds": {
+        "unconfirmed": 53
+      },
+      "avg_confidence": 0.9811,
+      "min_confidence": 0.75,
+      "elapsed_s": 4.359
+    },
+    "after": {
+      "finding_count": 53,
+      "kinds": {
+        "unconfirmed": 53
+      },
+      "avg_confidence": 0.9811,
+      "min_confidence": 0.75,
+      "elapsed_s": 3.937,
+      "ocr_calls": 0
+    }
+  },
+  {
+    "name": "2.FolkPedagogy_Bruner_PsychDimensions_New.pdf",
+    "canonical_count": 32,
+    "pdf_candidate_count": 3,
+    "before": {
+      "finding_count": 31,
+      "kinds": {
+        "unconfirmed": 15,
+        "likely_running_header": 16
+      },
+      "avg_confidence": 0.5054,
+      "min_confidence": 0.0,
+      "elapsed_s": 7.296
+    },
+    "after": {
+      "finding_count": 31,
+      "kinds": {
+        "unconfirmed": 15,
+        "likely_running_header": 16
+      },
+      "avg_confidence": 0.5035,
+      "min_confidence": 0.0,
+      "elapsed_s": 507.625,
+      "ocr_calls": 5
+    }
+  },
+  {
+    "name": "3. sockett_profession.pdf",
+    "canonical_count": 14,
+    "pdf_candidate_count": 15,
+    "before": {
+      "finding_count": 4,
+      "kinds": {
+        "text_correction": 3,
+        "missing_from_package": 1
+      },
+      "avg_confidence": 0.6936,
+      "min_confidence": 0.43,
+      "elapsed_s": 0.485
+    },
+    "after": {
+      "finding_count": 4,
+      "kinds": {
+        "text_correction": 3,
+        "missing_from_package": 1
+      },
+      "avg_confidence": 0.6936,
+      "min_confidence": 0.43,
+      "elapsed_s": 0.5,
+      "ocr_calls": 0
+    }
+  },
+  {
+    "name": "4. O Leary_Developing the research questions.pdf",
+    "canonical_count": 34,
+    "pdf_candidate_count": 0,
+    "before": {
+      "finding_count": 34,
+      "kinds": {
+        "unconfirmed": 34
+      },
+      "avg_confidence": 1.0,
+      "min_confidence": 1.0,
+      "elapsed_s": 1.813
+    },
+    "after": {
+      "finding_count": 34,
+      "kinds": {
+        "unconfirmed": 34
+      },
+      "avg_confidence": 1.0,
+      "min_confidence": 1.0,
+      "elapsed_s": 1.703,
+      "ocr_calls": 0
+    }
+  },
+  {
+    "name": "4.Teaching as a professional discipline-Chapter 1.pdf",
+    "canonical_count": 10,
+    "pdf_candidate_count": 10,
+    "before": {
+      "finding_count": 1,
+      "kinds": {
+        "level_mismatch": 1
+      },
+      "avg_confidence": 1.0,
+      "min_confidence": 1.0,
+      "elapsed_s": 0.297
+    },
+    "after": {
+      "finding_count": 1,
+      "kinds": {
+        "level_mismatch": 1
+      },
+      "avg_confidence": 1.0,
+      "min_confidence": 1.0,
+      "elapsed_s": 0.25,
+      "ocr_calls": 0
+    }
+  },
+  {
+    "name": "5.Teachingas a profession_Calderhead.pdf",
+    "canonical_count": 3,
+    "pdf_candidate_count": 2,
+    "before": {
+      "finding_count": 2,
+      "kinds": {
+        "unconfirmed": 1,
+        "level_mismatch": 1
+      },
+      "avg_confidence": 0.9451,
+      "min_confidence": 0.8353,
+      "elapsed_s": 0.047
+    },
+    "after": {
+      "finding_count": 2,
+      "kinds": {
+        "unconfirmed": 1,
+        "level_mismatch": 1
+      },
+      "avg_confidence": 0.9451,
+      "min_confidence": 0.8353,
+      "elapsed_s": 0.047,
+      "ocr_calls": 0
+    }
+  },
+  {
+    "name": "6. Fullan&Hargreaves_teacherasaperson.pdf",
+    "canonical_count": 4,
+    "pdf_candidate_count": 2,
+    "before": {
+      "finding_count": 3,
+      "kinds": {
+        "unconfirmed": 2,
+        "level_mismatch": 1
+      },
+      "avg_confidence": 0.9588,
+      "min_confidence": 0.8353,
+      "elapsed_s": 0.062
+    },
+    "after": {
+      "finding_count": 3,
+      "kinds": {
+        "unconfirmed": 2,
+        "level_mismatch": 1
+      },
+      "avg_confidence": 0.9588,
+      "min_confidence": 0.8353,
+      "elapsed_s": 0.078,
+      "ocr_calls": 0
+    }
+  },
+  {
+    "name": "7.brinkman-learner-centred-education-reform-india-missing-beliefs.pdf",
+    "canonical_count": 18,
+    "pdf_candidate_count": 20,
+    "before": {
+      "finding_count": 4,
+      "kinds": {
+        "text_correction": 2,
+        "missing_from_package": 2
+      },
+      "avg_confidence": 0.9718,
+      "min_confidence": 0.7647,
+      "elapsed_s": 0.75
+    },
+    "after": {
+      "finding_count": 4,
+      "kinds": {
+        "text_correction": 2,
+        "missing_from_package": 2
+      },
+      "avg_confidence": 0.9718,
+      "min_confidence": 0.7647,
+      "elapsed_s": 0.687,
+      "ocr_calls": 0
+    }
+  }
+]

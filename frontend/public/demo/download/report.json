@@ -1,0 +1,331 @@
+{
+  "source_pdf_path": "outputs/uploads/demo.pdf",
+  "generated_at": "2026-10-21T17:43:09.570711+00:00",
+  "summary": {
+    "error": 0,
+    "warning": 21,
+    "info": 7,
+    "total": 28
+  },
+  "issues": [
+    {
+      "issue_id": "9bc4a512-d2aa-4524-afb1-290827b8d4a6",
+      "severity": "warning",
+      "rule_id": "HEADING_001",
+      "message": "Heading hierarchy jump detected: H1 ('Abstract') is directly followed by H3 ('Keywords').",
+      "page_number": 1,
+      "suggested_action": "Insert the missing intermediate heading level(s), or confirm this jump is intentional.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "2caeeb20-d3e8-40ca-b9df-bb94aa556c93",
+      "severity": "info",
+      "rule_id": "META_001",
+      "message": "No document language set. WCAG 3.1.1 requires the language to be programmatically determinable so screen readers use the correct voice.",
+      "page_number": null,
+      "suggested_action": "Set the document language (e.g. 'en-US') in the Metadata panel. It will be written to dc:language in the exported DOCX.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "deeaa1cb-2b60-4fc7-9b7e-2d857910a8d0",
+      "severity": "info",
+      "rule_id": "META_002",
+      "message": "No document title set. WCAG 2.4.2 requires documents to have a descriptive title so screen readers can identify the document when opened.",
+      "page_number": null,
+      "suggested_action": "Set the document title in the Metadata panel. It will be written to dc:title in the exported DOCX.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "47dc60d9-bc13-47ea-b7e1-47bff46e748a",
+      "severity": "warning",
+      "rule_id": "PAGE_003",
+      "message": "Reading order anomaly on page 1: 1 backward vertical jump(s).",
+      "page_number": 1,
+      "suggested_action": "Review this page's content order; the extracted text may not follow a single coherent top-to-bottom sequence (e.g. a multi-column layout).",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "c538d132-0f2b-4e13-8a4c-0126f2847b7b",
+      "severity": "warning",
+      "rule_id": "PAGE_003",
+      "message": "Reading order anomaly on page 6: 2 backward vertical jump(s).",
+      "page_number": 6,
+      "suggested_action": "Review this page's content order; the extracted text may not follow a single coherent top-to-bottom sequence (e.g. a multi-column layout).",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "b4fdaeb4-87cd-4f87-8641-503bb925e1f1",
+      "severity": "warning",
+      "rule_id": "PAGE_003",
+      "message": "Reading order anomaly on page 7: 4 backward vertical jump(s).",
+      "page_number": 7,
+      "suggested_action": "Review this page's content order; the extracted text may not follow a single coherent top-to-bottom sequence (e.g. a multi-column layout).",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "6cdec422-8852-48b3-ae94-3279c55e6878",
+      "severity": "warning",
+      "rule_id": "PAGE_003",
+      "message": "Reading order anomaly on page 9: 8 backward vertical jump(s).",
+      "page_number": 9,
+      "suggested_action": "Review this page's content order; the extracted text may not follow a single coherent top-to-bottom sequence (e.g. a multi-column layout).",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "f9e1ea8c-7b76-4cdd-a13b-d9468f9ffd16",
+      "severity": "warning",
+      "rule_id": "PAGE_003",
+      "message": "Reading order anomaly on page 15: 4 backward vertical jump(s).",
+      "page_number": 15,
+      "suggested_action": "Review this page's content order; the extracted text may not follow a single coherent top-to-bottom sequence (e.g. a multi-column layout).",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "c5650e50-81dd-46fd-9d77-e97f089f9a8f",
+      "severity": "warning",
+      "rule_id": "DOC_004",
+      "message": "Removed 1 XML-invalid character(s) (U+0002) from page_text on page 6 before export.",
+      "page_number": 6,
+      "suggested_action": "Confirm the surrounding text still reads correctly. The source PDF contained one or more characters that cannot be represented in DOCX/XML output; they were automatically removed before export.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "1f5d8766-056e-4f23-b0c3-fc9e78b6258f",
+      "severity": "warning",
+      "rule_id": "DOC_004",
+      "message": "Removed 1 XML-invalid character(s) (U+0002) from page_text on page 7 before export.",
+      "page_number": 7,
+      "suggested_action": "Confirm the surrounding text still reads correctly. The source PDF contained one or more characters that cannot be represented in DOCX/XML output; they were automatically removed before export.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "dcbc4922-68ab-4abd-b9bf-6346f6b9aa07",
+      "severity": "warning",
+      "rule_id": "DOC_004",
+      "message": "Removed 1 XML-invalid character(s) (U+0002) from text_block on page 6 before export.",
+      "page_number": 6,
+      "suggested_action": "Confirm the surrounding text still reads correctly. The source PDF contained one or more characters that cannot be represented in DOCX/XML output; they were automatically removed before export.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "44cb6350-687c-465c-927d-8ff3088887f5",
+      "severity": "warning",
+      "rule_id": "DOC_004",
+      "message": "Removed 1 XML-invalid character(s) (U+0002) from text_block on page 7 before export.",
+      "page_number": 7,
+      "suggested_action": "Confirm the surrounding text still reads correctly. The source PDF contained one or more characters that cannot be represented in DOCX/XML output; they were automatically removed before export.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "e56e2011-60ff-48fa-881a-9f43fdb5d4a4",
+      "severity": "info",
+      "rule_id": "NOTE_002",
+      "message": "Endnote detected: marker '1' on page 2.",
+      "page_number": 2,
+      "suggested_action": "Confirm the endnote body was captured correctly; Phase 1 does not auto-remediate endnote content.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "4f8ababf-c234-491f-89b8-885882ed5de1",
+      "severity": "info",
+      "rule_id": "NOTE_002",
+      "message": "Endnote detected: marker '2' on page 3.",
+      "page_number": 3,
+      "suggested_action": "Confirm the endnote body was captured correctly; Phase 1 does not auto-remediate endnote content.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "235968c2-1bd7-4e4b-ac98-4d2be4cedbaa",
+      "severity": "info",
+      "rule_id": "NOTE_002",
+      "message": "Endnote detected: marker '3' on page 7.",
+      "page_number": 7,
+      "suggested_action": "Confirm the endnote body was captured correctly; Phase 1 does not auto-remediate endnote content.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "79e611da-519e-48c1-8f8f-41184283527c",
+      "severity": "warning",
+      "rule_id": "TABLE_001",
+      "message": "Table 'table-p9-0' on page 9 has no caption. Blind users cannot know what this table is about without a caption.",
+      "page_number": 9,
+      "suggested_action": "Add a descriptive caption (e.g. 'Table 1. Summary of results') in the Tables workspace.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "4921573c-a404-47d6-b6c5-90ae78b43d1b",
+      "severity": "warning",
+      "rule_id": "TABLE_002",
+      "message": "Table 'table-p9-0' on page 9 has no accessibility summary (WCAG H73). Screen readers cannot describe complex table structure without it.",
+      "page_number": 9,
+      "suggested_action": "Add a prose summary explaining what the table shows in the Tables workspace 'Accessibility summary' field.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "5d335bd1-7781-4086-b584-f86bafea4c95",
+      "severity": "warning",
+      "rule_id": "TABLE_004",
+      "message": "Table 'table-p9-0' on page 9 has an empty header cell at row 0, col 3. Screen readers will announce nothing for this column/row.",
+      "page_number": 9,
+      "suggested_action": "Fill in the empty header cell or mark the cell as not a header.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "ed4147f8-7ee5-40c3-9466-5019eea78d2f",
+      "severity": "warning",
+      "rule_id": "TABLE_004",
+      "message": "Table 'table-p9-0' on page 9 has an empty header cell at row 0, col 5. Screen readers will announce nothing for this column/row.",
+      "page_number": 9,
+      "suggested_action": "Fill in the empty header cell or mark the cell as not a header.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "f976fa3a-0356-4d89-926b-a312cd09b128",
+      "severity": "warning",
+      "rule_id": "TABLE_004",
+      "message": "Table 'table-p9-0' on page 9 has an empty header cell at row 0, col 6. Screen readers will announce nothing for this column/row.",
+      "page_number": 9,
+      "suggested_action": "Fill in the empty header cell or mark the cell as not a header.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "aa5ae515-d6ee-4104-af3d-3cd8a65db6dc",
+      "severity": "warning",
+      "rule_id": "TABLE_004",
+      "message": "Table 'table-p9-0' on page 9 has an empty header cell at row 0, col 7. Screen readers will announce nothing for this column/row.",
+      "page_number": 9,
+      "suggested_action": "Fill in the empty header cell or mark the cell as not a header.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "a47cb4c1-9274-49be-acd8-70e94776ad73",
+      "severity": "warning",
+      "rule_id": "TABLE_004",
+      "message": "Table 'table-p9-0' on page 9 has an empty header cell at row 0, col 8. Screen readers will announce nothing for this column/row.",
+      "page_number": 9,
+      "suggested_action": "Fill in the empty header cell or mark the cell as not a header.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "9b03dfc5-e545-4fa0-a4d9-13edf21a79c7",
+      "severity": "warning",
+      "rule_id": "TABLE_001",
+      "message": "Table 'table-p11-0' on page 11 has no caption. Blind users cannot know what this table is about without a caption.",
+      "page_number": 11,
+      "suggested_action": "Add a descriptive caption (e.g. 'Table 1. Summary of results') in the Tables workspace.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "44e83afc-cd8a-45b5-a91c-4fdfaf753485",
+      "severity": "warning",
+      "rule_id": "TABLE_002",
+      "message": "Table 'table-p11-0' on page 11 has no accessibility summary (WCAG H73). Screen readers cannot describe complex table structure without it.",
+      "page_number": 11,
+      "suggested_action": "Add a prose summary explaining what the table shows in the Tables workspace 'Accessibility summary' field.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "b9de425c-b3e8-4dee-88b2-84918dbf09c9",
+      "severity": "warning",
+      "rule_id": "TABLE_004",
+      "message": "Table 'table-p11-0' on page 11 has an empty header cell at row 0, col 6. Screen readers will announce nothing for this column/row.",
+      "page_number": 11,
+      "suggested_action": "Fill in the empty header cell or mark the cell as not a header.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "413af28e-7dd5-4fec-bdd1-4e49575d026f",
+      "severity": "warning",
+      "rule_id": "TABLE_004",
+      "message": "Table 'table-p11-0' on page 11 has an empty header cell at row 0, col 7. Screen readers will announce nothing for this column/row.",
+      "page_number": 11,
+      "suggested_action": "Fill in the empty header cell or mark the cell as not a header.",
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "3a0dcae6-6aac-40f7-8483-0f71f0711b5d",
+      "severity": "info",
+      "rule_id": "FOOTNOTE_VERIFY_004",
+      "message": "Page 17 has a line that reads as endnote 13's body ('__National_Report_on_Inclusive_Classroom.pdf (accessed 13 Ma'), but no marker in the text referenced it — the note is not being preserved as a note.",
+      "page_number": null,
+      "suggested_action": null,
+      "status": "open",
+      "reviewed_at": null
+    },
+    {
+      "issue_id": "04f10e6b-af2b-47af-a7f4-5fe5345b5d90",
+      "severity": "info",
+      "rule_id": "FOOTNOTE_VERIFY_004",
+      "message": "Page 17 has a line that reads as endnote 12's body ('pdf (accessed 25 July 2013). Government of India. (2009) The'), but no marker in the text referenced it — the note is not being preserved as a note.",
+      "page_number": null,
+      "suggested_action": null,
+      "status": "open",
+      "reviewed_at": null
+    }
+  ],
+  "benchmark": {
+    "per_asset_type": {
+      "footnote": {
+        "asset_type": "footnote",
+        "verified": 0,
+        "mismatch": 0,
+        "missing_from_pdf": 0,
+        "low_confidence": 0,
+        "orphan": 0,
+        "unverified": 3,
+        "mathpix_accuracy": null,
+        "corrections_proposed": 2,
+        "corrections_accepted": 0,
+        "corrections_rejected": 0,
+        "corrections_edited": 0,
+        "corrections_ignored": 0,
+        "corrections_pending_review": 0,
+        "corrections_reverted": 0,
+        "recovered_proposed": 0,
+        "recovered_accepted": 0,
+        "recovery_rate": null,
+        "repair_proposed": 0,
+        "repair_accepted": 0,
+        "repair_rate": null,
+        "manual_corrections_remaining": 2,
+        "object_count": 3
+      }
+    },
+    "overall_mathpix_accuracy": null,
+    "total_corrections_proposed": 36,
+    "manual_corrections_remaining": 2,
+    "confidence_distribution": {
+      "0.0-0.5": 8,
+      "0.5-0.7": 9,
+      "0.7-0.85": 0,
+      "0.85-1.0": 17
+    },
+    "accessibility_score": 0.0
+  }
+}

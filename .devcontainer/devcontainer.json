@@ -1,0 +1,25 @@
+{
+  // Roarly in GitHub Codespaces: the same toolchain the Tests workflow uses
+  // (.github/workflows/tests.yml), on a machine with room for the backend.
+  "name": "Roarly",
+  "build": { "dockerfile": "Dockerfile" },
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "24" },
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    // Lets `gh codespace ssh` / `gh codespace cp` reach the codespace from a laptop.
+    "ghcr.io/devcontainers/features/sshd:1": {}
+  },
+  // The backend needs >= 8 GB just to run; 16 GB leaves room for the test suite.
+  "hostRequirements": { "cpus": 4, "memory": "16gb" },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "forwardPorts": [8001, 3000],
+  "portsAttributes": {
+    "8001": { "label": "Roarly API" },
+    "3000": { "label": "Roarly frontend" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "dbaeumer.vscode-eslint"]
+    }
+  }
+}

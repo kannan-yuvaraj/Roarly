@@ -1,0 +1,99 @@
+"use client";
+
+import { useState } from "react";
+import { type CorrectionItem } from "@/lib/api";
+import { type StatusTab, STATUS_TABS as TABS, statusTabMatches as tabMatches } from "@/lib/correctionFilters";
+import { CorrectionHistoryList } from "./CorrectionHistoryList";
+import { INSPECTOR_TOOLBAR } from "./workspace/inspectorLayout";
+
+interface Props {
+  corrections: CorrectionItem[];
+  jobId: string;
+  onCorrectionsUpdated: (updated: CorrectionItem[]) => void;
+  onCorrectionClick?: (correction: CorrectionItem) => void;
+}
+
+export function CorrectionsPanel({
+  corrections,
+  jobId,
+  onCorrectionsUpdated,
+  onCorrectionClick,
+}: Props) {
+  const [activeTab, setActiveTab] = useState<StatusTab>("pending");
+
+  function handleUpdated(updated: CorrectionItem) {
+    onCorrectionsUpdated(
+      corrections.map((c) => (c.correction_id === updated.correction_id ? updated : c)),
+    );
+  }
+
+  if (corrections.length === 0) {
+    return (
+      <p className="text-sm text-text-secondary">
+        Roarly has no suggestions for this document.
+      </p>
+    );
+  }
+
+  const tabCounts: Record<StatusTab, number> = {
+    pending: corrections.filter((c) => tabMatches(c, "pending")).length,
+    accepted: corrections.filter((c) => tabMatches(c, "accepted")).length,
+    rejected: corrections.filter((c) => tabMatches(c, "rejected")).length,
+    ignored: corrections.filter((c) => tabMatches(c, "ignored")).length,
+    all: corrections.length,
+  };
+
+  const visible = corrections.filter((c) => tabMatches(c, activeTab));
+
+  return (
+    <div className="flex flex-col gap-4">
+      {/* PR-style status tabs — pinned via the shared inspector toolbar
+          class so they stay reachable while the (often very long) list
+          scrolls underneath. */}
+      <div className={`${INSPECTOR_TOOLBAR} flex items-center rounded-lg border border-border bg-surface-panel p-1`}>
+        {TABS.map((tab) => {
+          const count = tabCounts[tab.id];
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium transition-colors ${
+                isActive
+                  ? "bg-surface-elevated text-text-primary"
+                  : "text-text-secondary hover:text-text-primary"
+              }`}
+            >
+              {tab.label}
+              {count > 0 && (
+                <span
+                  className={`inline-flex h-5 min-w-5 items-center justify-center rounded-sm px-1 font-mono text-xs ${
+                    isActive && tab.id === "pending"
+                      ? "bg-warning/20 text-warning"
+                      : "bg-surface-canvas text-text-secondary"
+                  }`}
+                >
+                  {count}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {visible.length === 0 ? (
+        <p className="rounded-lg border border-border p-4 text-sm text-text-secondary">
+          No {activeTab === "all" ? "" : activeTab} corrections.
+        </p>
+      ) : (
+        <CorrectionHistoryList
+          corrections={visible}
+          jobId={jobId}
+          onUpdated={handleUpdated}
+          onCorrectionClick={onCorrectionClick}
+        />
+      )}
+    </div>
+  );
+}
